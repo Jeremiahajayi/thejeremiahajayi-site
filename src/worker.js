@@ -30,10 +30,19 @@ function isBlogPath(pathname) {
   return true;
 }
 
-async function proxyBlog(request, url) {
+// What I'd Do issues are WordPress posts in the what-id-do category, published at
+// /what-id-do/<slug>/ instead of /blog/<slug>/. /what-id-do/ itself stays the static landing page.
+// The origin request carries ?ja_section=wid so WordPress (theme functions.php) knows which address
+// was asked for, and so any cache keeps the two addresses apart.
+const WID_ISSUE_RE = /^\/what-id-do\/([a-z0-9-]+)\/?$/;
+const WID_CATEGORY = 2;
+
+async function proxyBlog(request, url, originPath, section) {
   const target = new URL(WP_ORIGIN);
-  target.pathname = url.pathname.replace(/^\/blog/, '') || '/';
+  target.pathname = originPath !== undefined ? originPath : (url.pathname.replace(/^\/blog/, '') || '/');
   target.search = url.search;
+  target.searchParams.delete('ja_section');
+  if (section) target.searchParams.set('ja_section', section);
 
   const headers = new Headers(request.headers);
   headers.set('X-Forwarded-Host', 'www.thejeremiahajayi.com');
@@ -76,8 +85,73 @@ export default {
     const old = /^\/post\/([a-z0-9-]+?)(?:\.html)?\/?$/.exec(url.pathname);
     if (old) return Response.redirect('https://www.thejeremiahajayi.com/blog/' + old[1] + '/', 301);
     if (isBlogPath(url.pathname)) return proxyBlog(request, url);
+    const issue = WID_ISSUE_RE.exec(url.pathname);
+    if (issue) {
+      if (!url.pathname.endsWith('/')) return Response.redirect(url.origin + url.pathname + '/' + url.search, 301);
+      return proxyBlog(request, url, '/' + issue[1] + '/', 'wid');
+    }
+    if (url.pathname === '/what-id-do/' || url.pathname === '/what-id-do') {
+      const page = await env.ASSETS.fetch(request);
+      return withIssues(page);
+    }
     return env.ASSETS.fetch(request);
   }
 };
 
-export { isBlogPath, toPublic };
+// Published issues, newest first, from WordPress. Cached at the edge for five minutes so a
+// scheduled issue appears on /what-id-do/ shortly after it publishes. Returns [] on any failure.
+async function publishedIssues() {
+  try {
+    const api = WP_ORIGIN + '/wp-json/wp/v2/posts?categories=' + WID_CATEGORY +
+      '&per_page=50&orderby=date&order=desc&_fields=slug,title,date,excerpt';
+    const res = await fetch(api, { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!res.ok) return [];
+    const posts = await res.json();
+    return Array.isArray(posts) ? posts.filter((p) => p && p.slug) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function plain(html) {
+  return String(html || '').replace(/<[^>]*>/g, '').replace(/&#8217;/g, '’').replace(/&#8216;/g, '‘')
+    .replace(/&#8220;/g, '“').replace(/&#8221;/g, '”').replace(/&#8230;/g, '…').replace(/&amp;/g, '&')
+    .replace(/\[&hellip;\]|&hellip;/g, '…').replace(/\s+/g, ' ').trim();
+}
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function issueDate(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Lagos' });
+}
+
+// Once an issue is out, the "First up" card on /what-id-do/ becomes the latest issue, with a
+// list of earlier issues under it. Before any issue is out the page is served unchanged.
+async function withIssues(page) {
+  const type = page.headers.get('Content-Type') || '';
+  if (!page.ok || !type.includes('text/html')) return page;
+  const issues = await publishedIssues();
+  if (!issues.length) return page;
+  const total = issues.length;
+  const num = (i) => String(total - i).padStart(3, '0');
+  const href = (p) => '/what-id-do/' + p.slug + '/';
+  const latest = issues[0];
+  let card = '<span class="wx-first-k">Latest issue · ' + esc(issueDate(latest.date)) + '</span>' +
+    '<h3><a style="color:inherit;text-decoration:none" href="' + href(latest) + '">' + esc(plain(latest.title && latest.title.rendered)) + '</a></h3>' +
+    '<p>' + esc(plain(latest.excerpt && latest.excerpt.rendered)) + '</p>' +
+    '<div class="wx-sec-cta"><a class="btn-o h-btn" href="' + href(latest) + '">Read issue ' + num(0) +
+    ' <span class="arr" aria-hidden="true">→</span></a></div>';
+  if (total > 1) {
+    card += '<p class="wx-past-k"><b>Past issues</b></p><ul class="wx-past">' + issues.slice(1).map((p, i) =>
+      '<li><a href="' + href(p) + '">' + num(i + 1) + ' · ' + esc(plain(p.title && p.title.rendered)) + '</a></li>').join('') + '</ul>';
+  }
+  const out = new Headers(page.headers);
+  out.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  out.delete('ETag');
+  return new HTMLRewriter()
+    .on('div.wx-first', { element(el) { el.setInnerContent(card, { html: true }); } })
+    .transform(new Response(page.body, { status: page.status, headers: out }));
+}
+
+export { isBlogPath, toPublic, withIssues, WID_ISSUE_RE };
