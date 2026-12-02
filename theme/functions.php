@@ -246,3 +246,116 @@ add_action( 'wp_footer', function () {
 </script>
 	<?php
 } );
+
+/*
+ * What I'd Do subscribe pop-up on articles, issues and the blog home. It opens once a reader is
+ * halfway down the page, after 40 seconds, or when they move to leave (desktop), then stays away
+ * for 14 days (30 after "No thanks", 180 after they use the form). ?subscribe=1 opens it at once.
+ * The beehiiv form loads only when the pop-up opens.
+ */
+add_action( 'wp_footer', function () {
+	if ( ! ( is_singular( 'post' ) || is_home() ) ) {
+		return;
+	}
+	$wid  = is_singular( 'post' ) && ja_is_wid();
+	$kick = $wid ? 'Enjoyed this issue?' : 'The newsletter';
+	$head = $wid ? 'Get the next issue of What I’d Do in your inbox' : 'Get What I’d Do in your inbox';
+	?>
+<div class="wd-pop" id="wd-pop" role="dialog" aria-modal="true" aria-labelledby="wd-pop-t" hidden>
+<div class="wd-pop-box">
+<button type="button" class="wd-pop-x" aria-label="Close">×</button>
+<p class="wd-pop-k"><?php echo esc_html( $kick ); ?></p>
+<h2 id="wd-pop-t" class="wd-pop-t"><?php echo esc_html( $head ); ?><span class="dot">.</span></h2>
+<p class="wd-pop-p">Each month I break down how I’d market a real company, plus my takeaways from one marketing conversation. Two emails a month. Free.</p>
+<div class="wd-pop-form" data-form="486dd20f-f759-4e17-a148-6ae63a258dcf"><p class="wd-pop-wait">Loading the sign-up form…</p></div>
+<button type="button" class="wd-pop-no">No thanks</button>
+</div>
+</div>
+<style>
+.wd-pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(17,17,17,.55)}
+.wd-pop[hidden]{display:none}
+.wd-pop-box{position:relative;width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:36px 32px 22px;border-radius:22px;background:var(--cream);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);animation:wdIn .25s ease-out}
+@keyframes wdIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wd-pop-k{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:var(--orange);color:#fff;font:700 13px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.02em}
+.wd-pop-t{margin:0 0 10px;font:700 clamp(24px,4vw,30px)/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em}
+.wd-pop-p{margin:0 0 8px;font-size:16px;color:var(--body)}
+.wd-pop-form{min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.wd-pop-form iframe{display:block;width:100%!important;max-width:100%!important;border:0}
+.wd-pop-wait{margin:0;font-size:15px;color:var(--muted)}
+.wd-pop-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(17,17,17,.08);color:var(--ink);font:400 24px/1 system-ui,sans-serif;cursor:pointer}
+.wd-pop-x:hover{background:rgba(17,17,17,.16)}
+.wd-pop-no{display:block;margin:6px auto 0;padding:8px 12px;border:0;background:none;color:var(--muted);font:500 14px 'DM Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+@media (max-width:600px){.wd-pop{place-items:end center;padding:0}.wd-pop-box{width:100%;border-radius:22px 22px 0 0;padding:30px 22px 18px;max-height:90vh}}
+@media (prefers-reduced-motion:reduce){.wd-pop-box{animation:none}}
+</style>
+<script>
+(function () {
+  var pop = document.getElementById('wd-pop');
+  if (!pop) return;
+  var KEY = 'wd_pop_until', DAY = 864e5, now = Date.now();
+  var force = /[?&]subscribe=1\b/.test(location.search);
+  function get() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
+  function set(days) { try { localStorage.setItem(KEY, String(Date.now() + days * DAY)); } catch (e) {} }
+  if (!force && get() > now) return;
+  var box = pop.querySelector('.wd-pop-box'), form = pop.querySelector('.wd-pop-form');
+  var opened = false, engaged = false, last = null;
+  function track(ev) { (window.dataLayer = window.dataLayer || []).push({ event: ev, popup: 'what_id_do', page_type: '<?php echo $wid ? 'issue' : ( is_home() ? 'blog_home' : 'article' ); ?>' }); }
+  function open() {
+    if (opened) return; opened = true; set(14);
+    if (!form.querySelector('script')) {
+      var sc = document.createElement('script');
+      sc.async = true; sc.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
+      sc.setAttribute('data-beehiiv-form', form.getAttribute('data-form'));
+      form.appendChild(sc);
+      var wait = form.querySelector('.wd-pop-wait');
+      if ('MutationObserver' in window) new MutationObserver(function () {
+        if (form.querySelector('iframe, form') && wait) { wait.remove(); wait = null; }
+      }).observe(form, { childList: true, subtree: true });
+    }
+    last = document.activeElement;
+    pop.hidden = false; document.documentElement.style.overflow = 'hidden';
+    pop.querySelector('.wd-pop-x').focus();
+    track('wid_popup_open');
+    cleanup();
+  }
+  function close(days) {
+    if (engaged) days = 180;
+    set(days || 14);
+    pop.hidden = true; document.documentElement.style.overflow = '';
+    if (last && last.focus) last.focus();
+    track(engaged ? 'wid_popup_close_after_form' : 'wid_popup_close');
+  }
+  // Treat focus moving into the beehiiv form as using it.
+  window.addEventListener('blur', function () {
+    if (opened && !pop.hidden && document.activeElement && document.activeElement.tagName === 'IFRAME') engaged = true;
+  });
+  pop.querySelector('.wd-pop-x').addEventListener('click', function () { close(14); });
+  pop.querySelector('.wd-pop-no').addEventListener('click', function () { close(30); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) close(14); });
+  document.addEventListener('keydown', function (e) {
+    if (pop.hidden) return;
+    if (e.key === 'Escape') close(14);
+    if (e.key === 'Tab') {
+      var f = box.querySelectorAll('button, a[href], iframe, input');
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  if (force) { open(); return; }
+  var depth = <?php echo is_home() ? '0.35' : '0.5'; ?>;
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0 && scrollY / h >= depth) open();
+  }
+  var timer = setTimeout(open, 40000);
+  var armed = false; setTimeout(function () { armed = true; }, 8000);
+  function onOut(e) { if (armed && !e.relatedTarget && e.clientY <= 0) open(); }
+  function cleanup() { clearTimeout(timer); removeEventListener('scroll', onScroll); document.removeEventListener('mouseout', onOut); }
+  addEventListener('scroll', onScroll, { passive: true });
+  if (matchMedia('(pointer:fine)').matches) document.addEventListener('mouseout', onOut);
+})();
+</script>
+	<?php
+} );
