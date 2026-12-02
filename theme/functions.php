@@ -190,7 +190,6 @@ add_action( 'wp_footer', function () {
 <button type="button" class="ja-pop-x" data-ja-close aria-label="Close">×</button>
 <p class="ja-pop-k">What I’d Do · the newsletter</p>
 <h2 id="ja-pop-t" class="ja-pop-t">Get What I’d Do in your inbox<span>.</span></h2>
-<p class="ja-pop-p">Each month I pick a tech company, break down its marketing, and show what I’d change. Plus my takeaways from one marketing conversation.</p>
 <p class="ja-pop-s">Two emails a month. Free. <a href="<?php echo esc_url( $issue ); ?>">See the latest issue</a></p>
 <div class="ja-pop-f" data-bh="<?php echo esc_attr( JA_BH_FORM ); ?>"><p class="ja-pop-w">Loading the sign-up form…</p></div>
 </div>
@@ -208,7 +207,7 @@ add_action( 'wp_footer', function () {
 .ja-pop-p{margin:0 0 8px;font-size:16px;line-height:1.5}
 .ja-pop-s{margin:0 0 14px;font-size:14px;color:var(--muted,#6B675F)}
 .ja-pop-s a{color:var(--ink,#111);font-weight:700}
-.ja-pop-f{min-height:90px}
+.ja-pop-f{min-height:90px}.ja-pop-f iframe{display:block;width:100%!important;border:0}.ja-pop-f.ready .ja-pop-w{display:none}
 .ja-pop-w{font-size:14px;color:var(--muted,#6B675F)}
 @media (max-width:560px){.ja-pop{align-items:flex-end;padding:0}.ja-pop-card{max-width:none;border-radius:20px 20px 0 0;box-shadow:none;border-width:2px 0 0}}
 @media (prefers-reduced-motion:reduce){.ja-pop-card{animation:none}}
@@ -228,7 +227,7 @@ add_action( 'wp_footer', function () {
 	function open() {
 		if (shown) return; shown = true; last = document.activeElement;
 		var slot = pop.querySelector('[data-bh]');
-		if (!slot.querySelector('script')) { var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', slot.getAttribute('data-bh')); slot.appendChild(s); }
+		if (!slot.querySelector('script')) { var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', slot.getAttribute('data-bh')); slot.appendChild(s); new MutationObserver(function (m, o) { if (slot.querySelector('iframe')) { slot.classList.add('ready'); o.disconnect(); } }).observe(slot, { childList: true, subtree: true }); }
 		pop.hidden = false; pop.querySelector('.ja-pop-x').focus(); track('wid_popup_shown');
 		window.removeEventListener('scroll', onScroll);
 	}
