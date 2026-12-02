@@ -191,6 +191,7 @@ add_action( 'wp_footer', function () {
 <p class="ja-pop-k">What I’d Do · the newsletter</p>
 <h2 id="ja-pop-t" class="ja-pop-t">Get What I’d Do in your inbox<span>.</span></h2>
 <p class="ja-pop-s">Two emails a month. Free. <a href="<?php echo esc_url( $issue ); ?>">See the latest issue</a></p>
+<a class="ja-pop-b" href="https://whatiddo.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe for free →</a>
 <div class="ja-pop-f" data-bh="<?php echo esc_attr( JA_BH_FORM ); ?>"><p class="ja-pop-w">Loading the sign-up form…</p></div>
 </div>
 </div>
@@ -208,8 +209,8 @@ add_action( 'wp_footer', function () {
 .ja-pop-s{margin:0 0 14px;font-size:14px;color:var(--muted,#6B675F)}
 .ja-pop-s a{color:var(--ink,#111);font-weight:700}
 .ja-pop-f{min-height:90px}.ja-pop-f iframe{display:block;width:100%!important;border:0}.ja-pop-f.ready .ja-pop-w{display:none}
-.ja-pop-w{font-size:14px;color:var(--muted,#6B675F)}
-@media (max-width:560px){.ja-pop{align-items:flex-end;padding:0}.ja-pop-card{max-width:none;border-radius:20px 20px 0 0;box-shadow:none;border-width:2px 0 0}}
+.ja-pop-w{font-size:14px;color:var(--muted,#6B675F)}.ja-pop-b{display:none;margin:6px 0 8px;padding:14px 18px;border-radius:999px;background:var(--ink,#111);color:#fff;font-weight:700;text-align:center;text-decoration:none}
+@media (max-width:560px){.ja-pop-f{display:none}.ja-pop-b{display:block}.ja-pop{align-items:flex-end;padding:0}.ja-pop-card{max-width:none;border-radius:20px 20px 0 0;box-shadow:none;border-width:2px 0 0}}
 @media (prefers-reduced-motion:reduce){.ja-pop-card{animation:none}}
 </style>
 <script>
@@ -227,7 +228,7 @@ add_action( 'wp_footer', function () {
 	function open() {
 		if (shown) return; shown = true; last = document.activeElement;
 		var slot = pop.querySelector('[data-bh]');
-		if (!slot.querySelector('script')) { var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', slot.getAttribute('data-bh')); slot.appendChild(s); new MutationObserver(function (m, o) { if (slot.querySelector('iframe')) { slot.classList.add('ready'); o.disconnect(); } }).observe(slot, { childList: true, subtree: true }); }
+		if (!slot.querySelector('script') && innerWidth > 560) { var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', slot.getAttribute('data-bh')); slot.appendChild(s); new MutationObserver(function (m, o) { if (slot.querySelector('iframe')) { slot.classList.add('ready'); o.disconnect(); } }).observe(slot, { childList: true, subtree: true }); }
 		pop.hidden = false; pop.querySelector('.ja-pop-x').focus(); track('wid_popup_shown');
 		window.removeEventListener('scroll', onScroll);
 	}
