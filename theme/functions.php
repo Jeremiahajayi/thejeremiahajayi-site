@@ -169,89 +169,11 @@ add_action( 'pre_get_posts', function ( $q ) {
 } );
 
 /*
- * "Subscribe now" pop-up for What I'd Do on blog articles and issues. It opens once a reader is 60%
- * through the article or after 40 seconds, whichever comes first, and stays away for 14 days once
- * closed. Not shown to readers arriving from the newsletter email itself.
- * JA_POPUP_LIVE false: only ?ja_popup=1 shows it (opens straight away), for previews.
- */
-define( 'JA_POPUP_LIVE', false );
-define( 'JA_BH_FORM', '486dd20f-f759-4e17-a148-6ae63a258dcf' );
-
-add_action( 'wp_footer', function () {
-	$preview = isset( $_GET['ja_popup'] ); // phpcs:ignore WordPress.Security.NonceVerification
-	if ( ! is_singular( 'post' ) || ( ! JA_POPUP_LIVE && ! $preview ) ) {
-		return;
-	}
-	$issue = JA_SITE . '/what-id-do/';
-	?>
-<div class="ja-pop" id="ja-pop" role="dialog" aria-modal="true" aria-labelledby="ja-pop-t" hidden>
-<div class="ja-pop-bg" data-ja-close></div>
-<div class="ja-pop-card">
-<button type="button" class="ja-pop-x" data-ja-close aria-label="Close">×</button>
-<p class="ja-pop-k">What I’d Do · the newsletter</p>
-<h2 id="ja-pop-t" class="ja-pop-t">Get What I’d Do in your inbox<span>.</span></h2>
-<p class="ja-pop-s">Two emails a month. Free. <a href="<?php echo esc_url( $issue ); ?>">See the latest issue</a></p>
-<a class="ja-pop-b" href="https://whatiddo.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe for free →</a>
-<div class="ja-pop-f" data-bh="<?php echo esc_attr( JA_BH_FORM ); ?>"><p class="ja-pop-w">Loading the sign-up form…</p></div>
-</div>
-</div>
-<style>
-.ja-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.ja-pop[hidden]{display:none}
-.ja-pop-bg{position:absolute;inset:0;background:rgba(17,17,17,.55)}
-.ja-pop-card{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 40px);overflow:auto;background:var(--cream,#FFF5D9);border:2px solid var(--ink,#111);border-radius:20px;box-shadow:8px 8px 0 var(--ink,#111);padding:30px 28px 22px;font-family:'DM Sans',system-ui,sans-serif;color:var(--body,#2D2B27);animation:jaPop .25s ease-out}
-@keyframes jaPop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ja-pop-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink,#111)}
-.ja-pop-k{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:var(--orange,#FF5A2A);color:#fff;font-weight:700;font-size:13px}
-.ja-pop-t{margin:0 0 10px;font:700 clamp(24px,5vw,30px)/1.1 'Space Grotesk',system-ui,sans-serif;color:var(--ink,#111)}
-.ja-pop-t span{color:var(--orange,#FF5A2A)}
-.ja-pop-p{margin:0 0 8px;font-size:16px;line-height:1.5}
-.ja-pop-s{margin:0 0 14px;font-size:14px;color:var(--muted,#6B675F)}
-.ja-pop-s a{color:var(--ink,#111);font-weight:700}
-.ja-pop-f{min-height:90px}.ja-pop-f iframe{display:block;width:100%!important;border:0}.ja-pop-f.ready .ja-pop-w{display:none}
-.ja-pop-w{font-size:14px;color:var(--muted,#6B675F)}.ja-pop-b{display:none;margin:6px 0 8px;padding:14px 18px;border-radius:999px;background:var(--ink,#111);color:#fff;font-weight:700;text-align:center;text-decoration:none}
-@media (max-width:560px){.ja-pop-f{display:none}.ja-pop-b{display:block}.ja-pop{align-items:flex-end;padding:0}.ja-pop-card{max-width:none;border-radius:20px 20px 0 0;box-shadow:none;border-width:2px 0 0}}
-@media (prefers-reduced-motion:reduce){.ja-pop-card{animation:none}}
-</style>
-<script>
-(function () {
-	var pop = document.getElementById('ja-pop'); if (!pop) return;
-	var KEY = 'ja_pop_hide_until', preview = <?php echo $preview ? 'true' : 'false'; ?>;
-	var q = location.search.toLowerCase();
-	function store(get, v) { try { return get ? localStorage.getItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { return null; } }
-	if (!preview) {
-		if (/utm_medium=(email|newsletter)|utm_source=[^&]*beehiiv/.test(q)) { store(false, Date.now() + 864e5 * 60); return; }
-		var until = +store(true) || 0; if (Date.now() < until) return;
-	}
-	function track(e) { (window.dataLayer = window.dataLayer || []).push({ event: e, popup: 'what_id_do' }); }
-	var shown = false, last = null;
-	function open() {
-		if (shown) return; shown = true; last = document.activeElement;
-		var slot = pop.querySelector('[data-bh]');
-		if (!slot.querySelector('script') && innerWidth > 560) { var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', slot.getAttribute('data-bh')); slot.appendChild(s); new MutationObserver(function (m, o) { if (slot.querySelector('iframe')) { slot.classList.add('ready'); o.disconnect(); } }).observe(slot, { childList: true, subtree: true }); }
-		pop.hidden = false; pop.querySelector('.ja-pop-x').focus(); track('wid_popup_shown');
-		window.removeEventListener('scroll', onScroll);
-	}
-	function close() { pop.hidden = true; store(false, Date.now() + 864e5 * 14); track('wid_popup_closed'); if (last && last.focus) last.focus(); }
-	pop.addEventListener('click', function (e) { if (e.target.closest('[data-ja-close]')) close(); });
-	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
-	function onScroll() {
-		var a = document.querySelector('.post-body') || document.body, r = a.getBoundingClientRect();
-		if ((innerHeight - r.top) / Math.max(r.height, 1) > 0.6) open();
-	}
-	if (preview) { open(); return; }
-	window.addEventListener('scroll', onScroll, { passive: true });
-	setTimeout(open, 40000);
-})();
-</script>
-	<?php
-} );
-
-/*
  * What I'd Do subscribe pop-up on articles, issues and the blog home. It opens once a reader is
  * halfway down the page, after 40 seconds, or when they move to leave (desktop), then stays away
  * for 14 days (30 after "No thanks", 180 after they use the form). ?subscribe=1 opens it at once.
- * The beehiiv form loads only when the pop-up opens.
+ * Readers arriving from the newsletter email never see it. On phones it shows a button to beehiiv's
+ * subscribe page instead of the embedded form; elsewhere the beehiiv form loads when the pop-up opens.
  */
 add_action( 'wp_footer', function () {
 	if ( ! ( is_singular( 'post' ) || is_home() ) ) {
@@ -267,6 +189,7 @@ add_action( 'wp_footer', function () {
 <p class="wd-pop-k"><?php echo esc_html( $kick ); ?></p>
 <h2 id="wd-pop-t" class="wd-pop-t"><?php echo esc_html( $head ); ?><span class="dot">.</span></h2>
 <p class="wd-pop-p">Each month I break down how I’d market a real company, plus my takeaways from one marketing conversation. Two emails a month. Free.</p>
+<a class="wd-pop-b" href="https://whatiddo.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe for free →</a>
 <div class="wd-pop-form" data-form="486dd20f-f759-4e17-a148-6ae63a258dcf"><p class="wd-pop-wait">Loading the sign-up form…</p></div>
 <button type="button" class="wd-pop-no">No thanks</button>
 </div>
@@ -285,7 +208,8 @@ add_action( 'wp_footer', function () {
 .wd-pop-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(17,17,17,.08);color:var(--ink);font:400 24px/1 system-ui,sans-serif;cursor:pointer}
 .wd-pop-x:hover{background:rgba(17,17,17,.16)}
 .wd-pop-no{display:block;margin:6px auto 0;padding:8px 12px;border:0;background:none;color:var(--muted);font:500 14px 'DM Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
-@media (max-width:600px){.wd-pop{place-items:end center;padding:0}.wd-pop-box{width:100%;border-radius:22px 22px 0 0;padding:30px 22px 18px;max-height:90vh}}
+.wd-pop-b{display:none;margin:10px 0 4px;padding:14px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-align:center;text-decoration:none}
+@media (max-width:600px){.wd-pop-form{display:none}.wd-pop-b{display:block}.wd-pop{place-items:end center;padding:0}.wd-pop-box{width:100%;border-radius:22px 22px 0 0;padding:30px 22px 18px;max-height:90vh}}
 @media (prefers-reduced-motion:reduce){.wd-pop-box{animation:none}}
 </style>
 <script>
@@ -293,7 +217,10 @@ add_action( 'wp_footer', function () {
   var pop = document.getElementById('wd-pop');
   if (!pop) return;
   var KEY = 'wd_pop_until', DAY = 864e5, now = Date.now();
-  var force = /[?&]subscribe=1\b/.test(location.search);
+  var q = location.search.toLowerCase();
+  var force = /[?&](subscribe|ja_popup)=1\b/.test(q);
+  // Readers who came from the newsletter email are already subscribed.
+  if (!force && /utm_medium=(email|newsletter)|utm_source=[^&]*beehiiv/.test(q)) { try { localStorage.setItem('wd_pop_until', String(Date.now() + 60 * 864e5)); } catch (e) {} return; }
   function get() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
   function set(days) { try { localStorage.setItem(KEY, String(Date.now() + days * DAY)); } catch (e) {} }
   if (!force && get() > now) return;
@@ -302,7 +229,7 @@ add_action( 'wp_footer', function () {
   function track(ev) { (window.dataLayer = window.dataLayer || []).push({ event: ev, popup: 'what_id_do', page_type: '<?php echo $wid ? 'issue' : ( is_home() ? 'blog_home' : 'article' ); ?>' }); }
   function open() {
     if (opened) return; opened = true; set(14);
-    if (!form.querySelector('script')) {
+    if (!form.querySelector('script') && innerWidth > 600) {
       var sc = document.createElement('script');
       sc.async = true; sc.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
       sc.setAttribute('data-beehiiv-form', form.getAttribute('data-form'));
@@ -331,6 +258,7 @@ add_action( 'wp_footer', function () {
   });
   pop.querySelector('.wd-pop-x').addEventListener('click', function () { close(14); });
   pop.querySelector('.wd-pop-no').addEventListener('click', function () { close(30); });
+  pop.querySelector('.wd-pop-b').addEventListener('click', function () { engaged = true; track('wid_popup_subscribe_click'); });
   pop.addEventListener('click', function (e) { if (e.target === pop) close(14); });
   document.addEventListener('keydown', function (e) {
     if (pop.hidden) return;
