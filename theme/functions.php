@@ -167,3 +167,82 @@ add_action( 'pre_get_posts', function ( $q ) {
 		}
 	}
 } );
+
+/*
+ * "Subscribe now" pop-up for What I'd Do on blog articles and issues. It opens once a reader is 60%
+ * through the article or after 40 seconds, whichever comes first, and stays away for 14 days once
+ * closed. Not shown to readers arriving from the newsletter email itself.
+ * JA_POPUP_LIVE false: only ?ja_popup=1 shows it (opens straight away), for previews.
+ */
+define( 'JA_POPUP_LIVE', false );
+define( 'JA_BH_FORM', '486dd20f-f759-4e17-a148-6ae63a258dcf' );
+
+add_action( 'wp_footer', function () {
+	$preview = isset( $_GET['ja_popup'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! is_singular( 'post' ) || ( ! JA_POPUP_LIVE && ! $preview ) ) {
+		return;
+	}
+	$issue = JA_SITE . '/what-id-do/';
+	?>
+<div class="ja-pop" id="ja-pop" role="dialog" aria-modal="true" aria-labelledby="ja-pop-t" hidden>
+<div class="ja-pop-bg" data-ja-close></div>
+<div class="ja-pop-card">
+<button type="button" class="ja-pop-x" data-ja-close aria-label="Close">×</button>
+<p class="ja-pop-k">What I’d Do · the newsletter</p>
+<h2 id="ja-pop-t" class="ja-pop-t">Get What I’d Do in your inbox<span>.</span></h2>
+<p class="ja-pop-p">Each month I pick a tech company, break down its marketing, and show what I’d change. Plus my takeaways from one marketing conversation.</p>
+<p class="ja-pop-s">Two emails a month. Free. <a href="<?php echo esc_url( $issue ); ?>">See the latest issue</a></p>
+<div class="ja-pop-f" data-bh="<?php echo esc_attr( JA_BH_FORM ); ?>"><p class="ja-pop-w">Loading the sign-up form…</p></div>
+</div>
+</div>
+<style>
+.ja-pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.ja-pop[hidden]{display:none}
+.ja-pop-bg{position:absolute;inset:0;background:rgba(17,17,17,.55)}
+.ja-pop-card{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 40px);overflow:auto;background:var(--cream,#FFF5D9);border:2px solid var(--ink,#111);border-radius:20px;box-shadow:8px 8px 0 var(--ink,#111);padding:30px 28px 22px;font-family:'DM Sans',system-ui,sans-serif;color:var(--body,#2D2B27);animation:jaPop .25s ease-out}
+@keyframes jaPop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ja-pop-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink,#111)}
+.ja-pop-k{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:var(--orange,#FF5A2A);color:#fff;font-weight:700;font-size:13px}
+.ja-pop-t{margin:0 0 10px;font:700 clamp(24px,5vw,30px)/1.1 'Space Grotesk',system-ui,sans-serif;color:var(--ink,#111)}
+.ja-pop-t span{color:var(--orange,#FF5A2A)}
+.ja-pop-p{margin:0 0 8px;font-size:16px;line-height:1.5}
+.ja-pop-s{margin:0 0 14px;font-size:14px;color:var(--muted,#6B675F)}
+.ja-pop-s a{color:var(--ink,#111);font-weight:700}
+.ja-pop-f{min-height:90px}
+.ja-pop-w{font-size:14px;color:var(--muted,#6B675F)}
+@media (max-width:560px){.ja-pop{align-items:flex-end;padding:0}.ja-pop-card{max-width:none;border-radius:20px 20px 0 0;box-shadow:none;border-width:2px 0 0}}
+@media (prefers-reduced-motion:reduce){.ja-pop-card{animation:none}}
+</style>
+<script>
+(function () {
+	var pop = document.getElementById('ja-pop'); if (!pop) return;
+	var KEY = 'ja_pop_hide_until', preview = <?php echo $preview ? 'true' : 'false'; ?>;
+	var q = location.search.toLowerCase();
+	function store(get, v) { try { return get ? localStorage.getItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { return null; } }
+	if (!preview) {
+		if (/utm_medium=(email|newsletter)|utm_source=[^&]*beehiiv/.test(q)) { store(false, Date.now() + 864e5 * 60); return; }
+		var until = +store(true) || 0; if (Date.now() < until) return;
+	}
+	function track(e) { (window.dataLayer = window.dataLayer || []).push({ event: e, popup: 'what_id_do' }); }
+	var shown = false, last = null;
+	function open() {
+		if (shown) return; shown = true; last = document.activeElement;
+		var slot = pop.querySelector('[data-bh]');
+		if (!slot.querySelector('script')) { var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', slot.getAttribute('data-bh')); slot.appendChild(s); }
+		pop.hidden = false; pop.querySelector('.ja-pop-x').focus(); track('wid_popup_shown');
+		window.removeEventListener('scroll', onScroll);
+	}
+	function close() { pop.hidden = true; store(false, Date.now() + 864e5 * 14); track('wid_popup_closed'); if (last && last.focus) last.focus(); }
+	pop.addEventListener('click', function (e) { if (e.target.closest('[data-ja-close]')) close(); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
+	function onScroll() {
+		var a = document.querySelector('.post-body') || document.body, r = a.getBoundingClientRect();
+		if ((innerHeight - r.top) / Math.max(r.height, 1) > 0.6) open();
+	}
+	if (preview) { open(); return; }
+	window.addEventListener('scroll', onScroll, { passive: true });
+	setTimeout(open, 40000);
+})();
+</script>
+	<?php
+} );
