@@ -189,6 +189,15 @@
    "title": "Site · Contact",
    "expand": "fill",
    "is_interactive": true
+  },
+  "Site-Service-ProductMarketing.dc.html": {
+   "x": 9120,
+   "y": 21900,
+   "w": 1440,
+   "h": 5500,
+   "title": "Service · Product marketing consultant",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "order": [
@@ -211,7 +220,8 @@
   "Site-Service-Positioning.dc.html",
   "Site-Service-Launch.dc.html",
   "Site-Service-Content.dc.html",
-  "Site-Contact.dc.html"
+  "Site-Contact.dc.html",
+  "Site-Service-ProductMarketing.dc.html"
  ],
  "notes": {
   "explorations": {
