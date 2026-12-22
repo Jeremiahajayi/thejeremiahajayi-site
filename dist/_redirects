@@ -16,3 +16,6 @@
 /resources/ /services/ 302
 /industries /industries/b2b-fintech/ 302
 /industries/ /industries/b2b-fintech/ 302
+/blog-feed.xml /blog/feed/ 301
+/faqs /services/ 301
+/faqs/ /services/ 301

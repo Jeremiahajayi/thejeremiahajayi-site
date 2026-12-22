@@ -65,12 +65,15 @@ async function proxyBlog(request, url, originPath, section) {
     out.delete('Set-Cookie');
     for (const c of cookies) out.append('Set-Cookie', c.replace(/;\s*domain=[^;]*/i, ''));
   }
-  // The origin marks direct visits noindex; the public copy is indexable.
+  // The origin marks direct visits noindex; the public copy is indexable. RSS feeds stay out of the index.
   out.delete('X-Robots-Tag');
+  if (/\/feed\/?$/.test(target.pathname)) out.set('X-Robots-Tag', 'noindex, follow');
 
   const type = out.get('Content-Type') || '';
   if (TEXT_TYPES.test(type) && res.body) {
     let text = toPublic(await res.text());
+    // The what-id-do category page redirects to /what-id-do/, so keep it out of the sitemap.
+    if (/category-sitemap\.xml$/.test(target.pathname)) text = text.replace(/<url>\s*<loc>[^<]*\/blog\/category\/what-id-do\/<\/loc>[\s\S]*?<\/url>\s*/g, '');
     if (type.includes('text/html') && request.method === 'GET') text = withShare(text);
     out.delete('Content-Length');
     return new Response(text, { status: res.status, statusText: res.statusText, headers: out });
@@ -104,6 +107,12 @@ export default {
     // Old Wix-era article addresses moved to the WordPress blog.
     const old = /^\/post\/([a-z0-9-]+?)(?:\.html)?\/?$/.exec(url.pathname);
     if (old) return Response.redirect('https://www.thejeremiahajayi.com/blog/' + old[1] + '/', 301);
+    // /blog without a slash served a duplicate of /blog/.
+    if (url.pathname === '/blog') return Response.redirect('https://www.thejeremiahajayi.com/blog/' + url.search, 301);
+    // Leftover Wix system addresses and literal wildcard paths are gone for good.
+    if (url.pathname.includes('*') || /^\/(_api|_partials|_serverless|pro-gallery-webapp)\//.test(url.pathname)) {
+      return new Response('Gone', { status: 410, headers: { 'Content-Type': 'text/plain', 'X-Robots-Tag': 'noindex' } });
+    }
     if (isBlogPath(url.pathname)) return proxyBlog(request, url);
     const issue = WID_ISSUE_RE.exec(url.pathname);
     if (issue) {

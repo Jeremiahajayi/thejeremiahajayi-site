@@ -435,6 +435,8 @@ ${p.cover ? `<div style="max-width: 1100px; margin: 0 auto; padding: 0 28px clam
   const smPath = path.join(outDir, 'sitemap.xml');
   fs.writeFileSync(smPath, fs.readFileSync(smPath, 'utf8').replace(/  <url><loc>[^<]*\/post\/[^<]*<\/loc><\/url>\n/g, ''));
   fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/blog/sitemap_index.xml\n`);
+  // Old Wix addresses still requested by Google.
+  fs.appendFileSync(path.join(outDir, '_redirects'), '/blog-feed.xml /blog/feed/ 301\n/faqs /services/ 301\n/faqs/ /services/ 301\n');
   const rd = path.join(outDir, '_redirects');
   fs.writeFileSync(rd, fs.readFileSync(rd, 'utf8').replace(/# Blog posts are migrated[^\n]*\n/, '# Blog posts live on WordPress at /blog/<slug>/; /post/<slug> redirects there (src/worker.js).\n'));
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
