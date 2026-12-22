@@ -8,6 +8,9 @@
 // BLOG_LIVE = false: during setup the static Writing page keeps /blog/ itself; everything below it
 // (wp-admin, wp-login.php, wp-content, previews) goes to WordPress.
 // BLOG_LIVE = true: /blog/ itself is WordPress too.
+import shareMod from './share.js';
+const { SHARE_CSS, SHARE_JS, shareBar } = shareMod;
+
 const BLOG_LIVE = true;
 const WP_ORIGIN = 'https://wp.thejeremiahajayi.com';
 const TEXT_TYPES = /text\/|javascript|json|xml/;
@@ -67,11 +70,28 @@ async function proxyBlog(request, url, originPath, section) {
 
   const type = out.get('Content-Type') || '';
   if (TEXT_TYPES.test(type) && res.body) {
-    const text = toPublic(await res.text());
+    let text = toPublic(await res.text());
+    if (type.includes('text/html') && request.method === 'GET') text = withShare(text);
     out.delete('Content-Length');
     return new Response(text, { status: res.status, statusText: res.statusText, headers: out });
   }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
+}
+
+// Adds share buttons to single blog posts (and What I'd Do issues): a row under the byline
+// and a "Share it" block at the end of the article.
+function withShare(html) {
+  if (!/<body[^>]*class="[^"]*\bsingle-post\b/.test(html) || html.includes('ja-share-css')) return html;
+  const canon = (/<link rel="canonical" href="([^"]+)"/.exec(html) || [])[1];
+  const ogTitle = (/<meta property="og:title" content="([^"]*)"/.exec(html) || [])[1];
+  const h1 = (/<h1 class="p-title">([\s\S]*?)<\/h1>/.exec(html) || [])[1];
+  if (!canon) return html;
+  const title = plain(h1 || ogTitle || '').replace(/&quot;/g, '"').replace(/&#039;|&#8217;/g, '’');
+  let out = html.replace('</head>', SHARE_CSS + '\n</head>');
+  out = out.replace(/(<p class="p-meta">[\s\S]*?<\/p>)/, (m) => m + shareBar(canon, title, 'top'));
+  const end = out.lastIndexOf('</article>');
+  if (end > -1) out = out.slice(0, end) + '<div style="padding:0 28px">' + shareBar(canon, title, 'end') + '</div>\n' + out.slice(end);
+  return out.replace('</body>', SHARE_JS + '\n</body>');
 }
 
 export default {

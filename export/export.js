@@ -449,6 +449,7 @@ ${p.cover ? `<div style="max-width: 1100px; margin: 0 auto; padding: 0 28px clam
 
 // Research hub (/research/) and the flagship AI search statistics article.
 {
+  const { SHARE_CSS, SHARE_JS, shareBar } = require('../src/share.js');
   const srcDir = path.join(__dirname, '..', 'research');
   const shell = fs.readFileSync(path.join(outDir, 'contact/index.html'), 'utf8');
   const start = shell.indexOf('<section');
@@ -508,6 +509,7 @@ ${p.cover ? `<div style="max-width: 1100px; margin: 0 auto; padding: 0 28px clam
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': o.ld }).replace(/</g, '\\u003c') + '</script>')
       .replace(/class="nl nav-on"/g, 'class="nl"');
     if (o.preload) html = html.replace('</head>', o.preload + '\n</head>');
+    if (o.shareAssets) html = html.replace('</head>', SHARE_CSS + '\n</head>').replace('</body>', SHARE_JS + '\n</body>');
     return html;
   };
   const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
@@ -535,11 +537,13 @@ ${p.cover ? `<div style="max-width: 1100px; margin: 0 auto; padding: 0 28px clam
 <h1 class="sg" style="margin: 0; font-weight: 600; font-size: clamp(36px, 5vw, 66px); line-height: 1.02; letter-spacing: -0.045em">${e(A.h1)}</h1>
 <p style="margin: 24px 0 0; max-width: 720px; font-size: 20px; line-height: 1.55; color: #2D2B27">${e(A.dek)}</p>
 <p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; font-weight: 600; color: #6B675F"><a class="nd" href="/about/" rel="author" style="color: #111">Jeremiah Ajayi</a><span>Published <time datetime="${A.published}">December 22, 2026</time></span><span>Last updated <time datetime="${A.modified}">December 22, 2026</time></span><span>${mins} min read</span></p>
+${shareBar(SITE + A.slug, A.h1, 'top')}
 </div>
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 28px clamp(48px, 6vw, 72px)"><figure style="margin: 0"><img src="/research/img/01-cover-ai-search-in-numbers.webp" srcset="/research/img/01-cover-ai-search-in-numbers-800.webp 800w, /research/img/01-cover-ai-search-in-numbers.webp 1600w" sizes="(max-width: 1100px) 100vw, 1044px" width="1600" height="900" fetchpriority="high" decoding="async" alt="${e(coverAlt)}" style="display: block; width: 100%; height: auto; border-radius: 16px; background: #E6E1D6; border: 1px solid #D9D3C7"><figcaption style="margin-top: 10px; font-size: 14px; color: #6B675F">Sources: 6sense, 2026 B2B Buyer Experience Report (November 2026); Ahrefs, AI vs Search benchmark (December 2026 update). Separate studies, shown side by side.</figcaption></figure></div>
 </header>
 <div style="background: #FFFFFF; padding: clamp(56px, 7vw, 88px) 28px">
 <div class="post-body">${body}</div>
+${shareBar(SITE + A.slug, A.h1, 'end')}
 <div class="bio"><p><b>About the author.</b> Jeremiah Ajayi is a GTM and product marketing consultant for B2B SaaS teams in Europe, North America and MENA. He authored the Model Drift, Ghost Citation, Versus Layer and Docs Dividend studies for Foundation Labs and co-authored <em>The State of AI Search in Nigeria</em>. <a href="/about/">More about Jeremiah</a> · <a href="/research/">All research</a></p></div>
 </div>
 </article>
@@ -555,6 +559,7 @@ ${p.cover ? `<div style="max-width: 1100px; margin: 0 auto; padding: 0 28px clam
   fs.mkdirSync(path.join(outDir, 'research', 'ai-search-statistics'), { recursive: true });
   fs.writeFileSync(path.join(outDir, 'research', 'ai-search-statistics', 'index.html'), page(amain, {
     title: A.title, ogTitle: A.h1, desc: A.desc, url: aurl, type: 'article', image: ogImg, imageAlt: coverAlt, published: A.published + 'T08:00:00+01:00', modified: A.modified + 'T08:00:00+01:00',
+    shareAssets: true,
     preload: '<link rel="preload" as="image" href="/research/img/01-cover-ai-search-in-numbers.webp" imagesrcset="/research/img/01-cover-ai-search-in-numbers-800.webp 800w, /research/img/01-cover-ai-search-in-numbers.webp 1600w" imagesizes="(max-width: 1100px) 100vw, 1044px" fetchpriority="high">',
     ld: [{ '@type': 'Article', '@id': aurl + '#article', headline: A.h1, alternativeHeadline: A.title, description: A.desc, url: aurl, mainEntityOfPage: aurl, datePublished: A.published + 'T08:00:00+01:00', dateModified: A.modified + 'T08:00:00+01:00', image: [SITE + '/research/img/01-cover-ai-search-in-numbers.webp', ogImg], author: AUTHOR, publisher: { '@id': PERSON_ID }, articleSection: 'Research and analysis', keywords: 'AI search statistics, AI search trends 2026, generative AI search statistics, AI Overviews statistics, AI citation statistics, AI search in Nigeria', wordCount: words, inLanguage: 'en-US', isAccessibleForFree: true, isPartOf: { '@type': 'CollectionPage', '@id': SITE + '/research/#hub' } }, crumbs([['Home', '/'], ['Research', '/research/'], ['AI Search Statistics for 2026', A.slug]])],
   }).replace('<a class="nl" href="/writing/">Writing</a>', '<a class="nl nav-on" href="/writing/">Writing</a>'));
