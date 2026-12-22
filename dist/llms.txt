@@ -24,6 +24,8 @@
 - [What I’d Do](https://www.thejeremiahajayi.com/what-id-do/): a free newsletter and monthly live event series about solving marketing problems
 - [Blog](https://www.thejeremiahajayi.com/blog/): articles on marketing, product launches, content and AI search
 - [Writing](https://www.thejeremiahajayi.com/writing/): AI search research, including The State of AI Search in Nigeria and four Foundation Labs studies
+- [Research](https://www.thejeremiahajayi.com/research/): hub for AI search research, including Foundation Labs studies and The State of AI Search in Nigeria
+- [AI Search Statistics for 2026](https://www.thejeremiahajayi.com/research/ai-search-statistics/): AI search statistics with sources, dates and samples, and what marketers should do in 2027
 - [About](https://www.thejeremiahajayi.com/about/): background, recognition and education
 
 ## Other
