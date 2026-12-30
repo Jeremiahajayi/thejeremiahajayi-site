@@ -1,0 +1,478 @@
+<p class="p-dek" style="font-size:1.25rem;line-height:1.5;color:#6B675F;margin-bottom:1.5em">My five personal learning priorities, curated resources, practical projects, and an AI prompt to build your own curriculum.</p>
+
+<p>I've built most of my marketing career around words: content that attracts customers, messaging that explains product value, and strategies that carry product launches. As my ambitions change, so does my definition of a good marketer. I'm now as interested in the economics of acquiring customers as I am in the creative possibilities of bringing people together.</p>
+
+<p>AI has given me another reason to rethink my skill set. It lowers some of the barriers between an idea and its execution, and I'm curious about what I could do if I stretched beyond the disciplines that got me here.</p>
+
+<p>So I designed a personal marketing curriculum for 2027: five skills I want to develop, the resources I'll rely on, and the projects that will force me to use what I learn. I've also mapped twelve more learning paths for marketers whose ambitions differ from mine, plus an AI prompt for building your own plan.</p>
+
+<div style="background:#FFFDF6;border:1px solid #D9D3C7;border-left:4px solid #FF5A2A;padding:20px 24px;margin:2em 0">
+<h2 id="quick-answer" style="margin-top:0">What marketing skills should marketers learn in 2027?</h2>
+<p>The marketing skills worth learning in 2027 fall into three groups: commercial skills (revenue strategy, measurement, sales and buyer enablement), technical skills (GTM engineering, experimentation, and AI evaluation), and the human skills AI does a poor job of replacing (customer research, creative judgment, video, and in-person experiences). Which ones deserve your year depends on where you want your career to go and where your current skills hold you back. Start with the gap that limits you most, and learn it through a real project.</p>
+</div>
+
+<nav aria-label="Table of contents" style="background:#FFFDF6;border:1px solid #D9D3C7;padding:20px 24px;margin:2em 0">
+<p style="margin-top:0"><strong>In this guide</strong></p>
+<ol>
+<li><a href="#my-five-priorities">The five skills I'm prioritizing in 2027</a>
+<ol>
+<li><a href="#gtm-engineering">GTM engineering</a></li>
+<li><a href="#revenue-strategy-and-selling">Revenue strategy and selling</a></li>
+<li><a href="#customer-intelligence">Customer intelligence</a></li>
+<li><a href="#video-production-and-distribution">Video production and distribution</a></li>
+<li><a href="#event-and-experience-design">Event and experience design</a></li>
+</ol></li>
+<li><a href="#other-marketing-skills">12 other marketing skills worth developing</a>
+<ol>
+<li><a href="#marketing-analytics">Marketing analytics and measurement</a></li>
+<li><a href="#experimentation">Experimentation and conversion optimization</a></li>
+<li><a href="#positioning-and-messaging">Product positioning and messaging</a></li>
+<li><a href="#seo-and-ai-search">SEO and AI search optimization</a></li>
+<li><a href="#sales-and-buyer-enablement">Sales enablement and buyer enablement</a></li>
+<li><a href="#lifecycle-marketing">Lifecycle marketing and customer retention</a></li>
+<li><a href="#paid-acquisition">Paid acquisition and media economics</a></li>
+<li><a href="#brand-strategy">Brand strategy and marketing effectiveness</a></li>
+<li><a href="#creative-direction">Creative direction and persuasive communication</a></li>
+<li><a href="#partnership-marketing">Partnership marketing and distribution strategy</a></li>
+<li><a href="#ai-evaluation">AI evaluation and governance</a></li>
+<li><a href="#strategy-and-leadership">Marketing strategy and leadership</a></li>
+</ol></li>
+<li><a href="#how-to-decide">How to decide what deserves your time</a></li>
+<li><a href="#ai-learning-curriculum">How to build your personal learning curriculum with AI</a></li>
+<li><a href="#how-i-will-measure">How I'll measure whether I'm getting better</a></li>
+<li><a href="#build-backward">Build your curriculum backward</a></li>
+</ol>
+</nav>
+
+<h2 id="my-five-priorities">The five skills I'm prioritizing in 2027</h2>
+
+<p>These five reflect where I want to go: more commercial, more technical, and less dependent on a single medium. They build on each other, so I've ordered them the way one question led me to the next.</p>
+
+<h3 id="gtm-engineering">1. GTM engineering: I want to build the systems behind my strategies</h3>
+
+<p>One of my frustrations with marketing strategy is how much mundane work stands between an idea and its execution. While building an outbound acquisition strategy for my consulting business, I kept asking why I was spending hours tracking recently funded startups, researching prospects, spotting commercial signals, and updating spreadsheets when most of the process followed a predictable pattern.</p>
+
+<p>I began experimenting with n8n to automate prospect discovery, which pulled me toward GTM engineering.</p>
+
+<p><strong>GTM engineering</strong> is the application of software engineering, data, and automation to commercial problems. Traditional marketing automation executes predefined activities, such as sending an email when someone fills in a form. GTM engineering builds connected systems that gather intelligence, inform decisions, and coordinate work across the revenue function. In practice, that could be a workflow that finds companies going through organizational changes, assesses whether they fit your customer profile, and drafts personalized outreach for a human to review.</p>
+
+<p>I'm excited about the independence this gives marketers who work with limited engineering support. Reliable systems take more than connecting apps or prompting an AI agent, though. The GTM engineering skills I'm missing are about how data moves between systems, what happens when a step fails, and which decisions still need human judgment.</p>
+
+<h4>What I'll be learning</h4>
+<ul>
+<li>APIs, webhooks, SQL, and basic scripting</li>
+<li>Workflow orchestration and CRM integrations</li>
+<li>Signal-based prospecting, enrichment, and qualification</li>
+<li>AI agent development, evaluation, and error handling</li>
+</ul>
+
+<h4>Resources I'll be relying on</h4>
+<ul>
+<li><a href="https://learn.n8n.io/">n8n Academy</a> (free): Building automated workflows and connecting applications.</li>
+<li><a href="https://university.clay.com/courses">Clay University</a> (free courses): GTM automation, enrichment, and research workflows in Clay.</li>
+<li><a href="https://sqlbolt.com/">SQLBolt</a> (free): Interactive lessons on querying and manipulating structured data.</li>
+<li><a href="https://learning.postman.com/">Postman Learning Center</a> (free): API fundamentals and integrations.</li>
+</ul>
+
+<h4>My 2027 project</h4>
+<p>Build an end-to-end acquisition system for my consulting business, from prospect discovery to follow-up. I'll judge it on operational efficiency, qualification accuracy, the sales conversations it produces, and the clients it helps me win.</p>
+
+<p>Acquiring customers is only worthwhile when the economics make sense, which brings me to my second priority.</p>
+
+<h3 id="revenue-strategy-and-selling">2. Revenue strategy and selling: I want to understand the business behind the marketing</h3>
+
+<p>Building an acquisition engine has forced me to face questions that automation can't answer. How many qualified prospects do I need to win one client? What should I charge? At what point does another client start eating into profitability or the quality of my work?</p>
+
+<p>There's something humbling about moving into consulting after years of recommending growth strategies to other businesses. I'm now the one negotiating contracts, forecasting revenue, managing acquisition costs, and making sure my pricing reflects both the value I deliver and what it costs me to deliver it.</p>
+
+<p>I want to carry that commercial understanding back into my marketing work. Picture a company whose revenue growth is slowing. Before recommending a bigger marketing budget, I'd want to know whether the real problem is acquisition, retention, pricing, or the wrong customer mix. Each diagnosis calls for a different response, and more marketing spend fixes only some of them.</p>
+
+<p>Financial literacy and selling skills would let me take part in those decisions properly and defend my recommendations with more than marketing metrics.</p>
+
+<h4>What I'll be learning</h4>
+<ul>
+<li>Financial modeling, financial statements, and SaaS unit economics</li>
+<li>Pipeline forecasting and revenue planning</li>
+<li>Pricing and packaging strategy</li>
+<li>Consultative selling and commercial negotiation</li>
+</ul>
+
+<h4>Resources I'll be relying on</h4>
+<ul>
+<li><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastfoundationsonline.htm">Aswath Damodaran's Foundations of Finance Online</a> (free): Business finance fundamentals from NYU Stern's valuation professor.</li>
+<li><a href="https://academy.hubspot.com/courses/revenue-operations">HubSpot Academy's Revenue Operations Certification</a> (free): Revenue planning and cross-functional alignment.</li>
+<li><a href="https://www.coursera.org/learn/negotiation-skills">Successful Negotiation: Essential Strategies and Skills</a> by the University of Michigan on Coursera: Preparing for, conducting, and closing negotiations.</li>
+<li><em>Founding Sales</em> by Pete Kazanjy: Building a repeatable sales process.</li>
+<li><em>Monetizing Innovation</em> by Madhavan Ramanujam and Georg Tacke: Pricing and willingness to pay.</li>
+</ul>
+
+<h4>My 2027 project</h4>
+<p>Build and run a commercial model for my consulting business that tracks acquisition costs, conversion rates, profitability, recurring revenue, and client retention. I'll also test the assumptions underneath it, particularly what prospective clients value and what they're willing to pay for.</p>
+
+<h3 id="customer-intelligence">3. Customer intelligence: I want to get better at understanding why people buy</h3>
+
+<p>A financial model can describe how a company plans to grow. It can't tell you why a customer will choose its product. That question has become central to my research.</p>
+
+<p><strong>Customer intelligence</strong> is the practice of systematically gathering and interpreting evidence about how customers decide: what problem pushed them to look, which alternatives they weighed, who influenced the decision, and what finally tipped it. It draws on interviews, win/loss analysis, sales conversations, and behavioral data.</p>
+
+<p>Much of my recent work examines companies from the outside: <a href="https://www.thejeremiahajayi.com/blog/b2b-saas-product-launch-messaging-mistakes/">analyzing product messaging</a>, <a href="https://www.thejeremiahajayi.com/research/">auditing AI search visibility</a>, and <a href="https://www.thejeremiahajayi.com/blog/sales-enablement-content-product-launch/">evaluating sales enablement materials</a>. Those exercises reveal useful patterns, but public information only tells me so much about what happens inside a buying committee. Why did a customer pick the product with fewer features? What made them abandon a familiar vendor? Which stakeholder really swung the purchase?</p>
+
+<p>The same questions surfaced at RemotePass, where reviewing sales conversations exposed gaps in our understanding of prospective customers. I want to investigate them more rigorously, especially when it comes to separating what customers say influenced them from what their buying behavior shows.</p>
+
+<p>Getting this right would improve my recommendations on positioning, product launches, acquisition strategy, and sales enablement at the same time.</p>
+
+<h4>What I'll be learning</h4>
+<ul>
+<li>Jobs to Be Done and buyer interviewing techniques</li>
+<li>Win/loss analysis and competitive intelligence</li>
+<li>Qualitative research design and synthesis</li>
+<li>Behavioral research and commercial experimentation</li>
+</ul>
+
+<h4>Resources I'll be relying on</h4>
+<ul>
+<li><a href="https://www.nngroup.com/articles/">Nielsen Norman Group articles</a> (free): Research methods and interviewing techniques.</li>
+<li><em>The Mom Test</em> by Rob Fitzpatrick: Asking questions that produce useful evidence instead of polite compliments.</li>
+<li><a href="https://aprildunford.com/books"><em>Obviously Awesome</em></a> by April Dunford: Turning customer insight into positioning.</li>
+<li><em>Demand-Side Sales 101</em> by Bob Moesta with Greg Engle: Understanding the circumstances that drive purchasing decisions.</li>
+</ul>
+
+<h4>My 2027 project</h4>
+<p>Interview at least 15 buyers in a specific B2B SaaS category, reconstruct their buying journeys, and publish a research report that turns the recurring findings into recommendations for product, marketing, and sales teams.</p>
+
+<h3 id="video-production-and-distribution">4. Video production and distribution: I don't want writing to be my only medium</h3>
+
+<p>As a writer by trade, my instinct is to turn every interesting observation into an article. Yet a product teardown might work better as a screen-recorded demonstration, a customer story carries more weight in the customer's own voice, and a complicated research finding can become easier to grasp on screen. I want to stop letting my preferred medium decide how I communicate.</p>
+
+<p>I'm particularly interested in how B2B companies can use video across the buying journey. Educational videos introduce buyers to unfamiliar concepts, product demonstrations help them evaluate capabilities, and practitioner interviews lend credibility to a company's point of view. Each does a different job and calls for different production and distribution decisions.</p>
+
+<p>There's a personal motive, too. I'd love to try documentary-style storytelling, interview interesting people, and present my research more creatively without needing a production crew.</p>
+
+<h4>What I'll be learning</h4>
+<ul>
+<li>Scriptwriting, visual storytelling, and interview techniques</li>
+<li>Camera composition, lighting, and audio</li>
+<li>Video editing and postproduction</li>
+<li>Thumbnail design, audience retention, and cross-platform distribution</li>
+</ul>
+
+<h4>Resources I'll be relying on</h4>
+<ul>
+<li><a href="https://www.blackmagicdesign.com/products/davinciresolve/training">DaVinci Resolve Training</a> (free training books and videos from Blackmagic Design; certification optional): Editing and postproduction.</li>
+<li><a href="https://www.youtube.com/creators/">YouTube Creators</a> (free): Packaging, distribution, and audience development.</li>
+<li><a href="https://www.youtube.com/@everyframeapainting">Every Frame a Painting</a> (free): Tony Zhou and Taylor Ramos's video essays on film form, editing, and visual storytelling.</li>
+<li><a href="https://www.studiobinder.com/blog/">StudioBinder blog</a> (free): Filmmaking fundamentals, from shot types to production planning.</li>
+</ul>
+
+<h4>My 2027 project</h4>
+<p>Produce 12 videos for <a href="https://www.thejeremiahajayi.com/what-id-do/"><em>What I'd Do</em></a> on my own, experimenting with different storytelling and distribution formats. I'll track production efficiency, audience retention, engagement, and qualified business inquiries to learn which creative decisions produce results that matter.</p>
+
+<h3 id="event-and-experience-design">5. Event and experience design: I'm betting on physical experiences</h3>
+
+<p>While I work on becoming a better digital storyteller, I'm just as interested in what happens when we step away from our screens.</p>
+
+<p>One of my professional highlights of 2026 was organizing Out of Office, a career conference for queer professionals in Nigeria, through EmpowerQ. We brought together more than 100 people for career conversations, storytelling, networking, and ballroom. Designing it forced me to think about everything from how strangers would start talking to how the program could create a sense of belonging. Some of the most meaningful moments happened between the scheduled sessions.</p>
+
+<p>It also strengthened a hypothesis I've been developing, and I want to be clear that it is a hypothesis: as AI makes digital content more abundant, physical experiences may become more valuable. A company can publish hundreds of personalized marketing assets. Creating a room where people build trust, trade ideas, and form lasting relationships takes a different set of capabilities.</p>
+
+<p>I want to understand how intimate gatherings, industry dinners, and workshops can strengthen customer relationships, open commercial conversations, and build communities around shared professional interests.</p>
+
+<h4>What I'll be learning</h4>
+<ul>
+<li>Experience mapping and event programming</li>
+<li>Facilitation, community engagement, and physical space design</li>
+<li>Sponsorship, budgeting, and event economics</li>
+<li>Measuring participant outcomes and commercial impact</li>
+</ul>
+
+<h4>Resources I'll be relying on</h4>
+<ul>
+<li><em>The Art of Gathering</em> by Priya Parker: Designing gatherings with a clear purpose.</li>
+<li><em>The Experience Economy</em> by B. Joseph Pine II and James H. Gilmore: The commercial value of experiences.</li>
+<li><a href="https://edco.global/download/">Event Design Collective downloads</a> (Event Canvas template free for non-commercial use; training is paid): A structured method for designing events around the behavior change you want.</li>
+<li><a href="https://www.pcma.org/">PCMA</a> (membership and certifications are paid): Business event strategy and industry insight.</li>
+</ul>
+
+<h4>My 2027 project</h4>
+<p>Host an intimate, in-person marketing gathering through <em>What I'd Do</em>. I'll judge it on participant feedback, the relationships formed, the collaborations that follow, and whether it pays for itself. Mostly, I want to learn what makes an experience worth leaving the house for.</p>
+
+<h2 id="other-marketing-skills">12 other marketing skills worth developing in 2027</h2>
+
+<p>My curriculum reflects my ambitions, and yours probably look different. A content marketer struggling to prove commercial impact needs something other than a product marketer preparing to lead a department. Someone who excels at acquisition might gain more from understanding retention than from learning yet another acquisition channel.</p>
+
+<p>Before you commit to a course, look at where your current capabilities limit your effectiveness, your earning potential, or your ambitions. Here are twelve more in-demand marketing skills, from digital marketing fundamentals to leadership, each with resources and a project to practice on. If you want a broader reading list, I've also collected the <a href="https://www.thejeremiahajayi.com/blog/30-resources-that-have-made-me-a-better-marketer/">resources that have made me a better marketer</a>.</p>
+
+<h3 id="marketing-analytics">1. Marketing analytics and measurement</h3>
+
+<p>If you struggle to explain what happened after someone clicked on your campaign, measurement is your gap. Learn to interrogate data, find meaningful patterns, connect channel performance to commercial outcomes, and recognize where attribution models stop telling the truth.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/15440208">Google Analytics Academy on Skillshop</a> (free): Digital measurement and reporting in GA4.</li>
+<li><a href="https://sqlbolt.com/">SQLBolt</a> (free): Querying databases.</li>
+<li><a href="https://developers.google.com/meridian">Google Meridian</a> (free, open source): Marketing mix modeling for more advanced practitioners.</li>
+<li><em>Lean Analytics</em> by Alistair Croll and Benjamin Yoskovitz.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Build a marketing performance dashboard that connects acquisition channels to qualified leads, conversion rates, and revenue. Document where the available data stops you from drawing reliable conclusions.</p>
+<p><strong>Best for:</strong> Growth, content, demand generation, and performance marketers.</p>
+
+<h3 id="experimentation">2. Experimentation and conversion optimization</h3>
+
+<p>Knowing how to design a reliable experiment changes how you make marketing decisions. Instead of debating which landing page, offer, or message will win, you state a hypothesis, decide in advance what evidence would support it, and judge the result against those criteria. Study sample sizes, incrementality, experimental bias, statistical significance, and user experience research.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://online.stat.psu.edu/stat503/">Penn State's STAT 503: Design of Experiments</a> (free, open course notes): Experimental design from first principles.</li>
+<li><a href="https://docs.statsig.com/experiments/">Statsig's Experiments Overview</a> (free): Applied A/B testing concepts such as randomization units and significance.</li>
+<li><a href="https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/">Nielsen Norman Group's guide to heuristic evaluation</a> (free): Finding usability problems before you test.</li>
+<li><em>Trustworthy Online Controlled Experiments</em> by Ron Kohavi, Diane Tang, and Ya Xu.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Audit a conversion funnel, write five evidence-backed hypotheses, and design an experiment for the most consequential one.</p>
+<p><strong>Best for:</strong> Growth marketers, performance marketers, and product-led growth teams.</p>
+
+<h3 id="positioning-and-messaging">3. Product positioning and messaging</h3>
+
+<p>A weak grasp of competitive alternatives, customer priorities, and differentiation undermines every downstream marketing activity. Positioning expertise helps you decide which customers a company should pursue, which benefits to emphasize, and how to communicate its value.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://aprildunford.com/books"><em>Obviously Awesome</em> and <em>Sales Pitch</em></a> by April Dunford.</li>
+<li><em>Positioning: The Battle for Your Mind</em> by Al Ries and Jack Trout.</li>
+<li><a href="https://copyhackers.com/blog/">Copyhackers blog</a> (free): Turning customer research into persuasive messaging.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Pick a B2B SaaS product, map its competitive alternatives, build a positioning framework, and rewrite its homepage based on what you find.</p>
+<p><strong>Best for:</strong> Product marketers, content strategists, founders, and marketing consultants.</p>
+
+<h3 id="seo-and-ai-search">4. SEO and AI search optimization</h3>
+
+<p>Search marketers now have to think about how customers discover and evaluate products across search engines, AI-generated answers, communities, and third-party publications. Build expertise in technical SEO, information retrieval, content architecture, brand visibility measurement, and the sources that shape AI-generated recommendations.</p>
+
+<p>Be skeptical of anyone selling guaranteed shortcuts to AI visibility. Google's own guidance treats optimizing for its AI features as an extension of SEO, and nobody controls which sources a model cites on a given day.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central's guide to optimizing for generative AI features</a> (free): Google's official position on AI Overviews and AI Mode, including tactics it considers unnecessary.</li>
+<li><a href="https://ahrefs.com/academy">Ahrefs Academy</a> (free): SEO courses plus an introductory course on answer engine optimization.</li>
+<li>My AI search research for Foundation Labs: <a href="https://foundationinc.co/lab/docker-docs-ai-citations"><em>The Docs Dividend</em></a>, <a href="https://foundationinc.co/lab/n8n-ghost-citation-audit"><em>The Ghost Citation</em></a>, and <a href="https://foundationinc.co/lab/versus-layer-ai-comparison-pages/"><em>The Versus Layer</em></a>.</li>
+<li>My <a href="https://www.thejeremiahajayi.com/research/ai-search-statistics/">AI Search Statistics for 2026</a> report.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Audit a brand's visibility across Google and three AI search platforms. Identify the recurring sources, content gaps, and competitive weaknesses.</p>
+<p><strong>Best for:</strong> SEO professionals, content marketers, and organic growth specialists.</p>
+
+<h3 id="sales-and-buyer-enablement">5. Sales enablement and buyer enablement</h3>
+
+<p>For B2B marketers, becoming more useful to sales means understanding what happens after marketing creates demand. <strong>Sales enablement</strong> equips salespeople to run better conversations. <strong>Buyer enablement</strong> equips the buyer, usually an internal champion, with the material they need to convince colleagues, justify the cost, and get the purchase approved when you're not in the room. Learn to turn customer objections, competitive concerns, and purchasing requirements into resources that serve both.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://academy.hubspot.com/courses/sales-enablement">HubSpot Academy's Sales Enablement Certification</a> (free).</li>
+<li><em>The Challenger Sale</em> by Matthew Dixon and Brent Adamson.</li>
+<li><em>Sales Pitch</em> by April Dunford.</li>
+<li>My article <a href="https://www.thejeremiahajayi.com/blog/sales-enablement-content-product-launch/"><em>What Sales Actually Needs Before Your Next Product Launch</em></a> and the free <a href="https://docs.google.com/spreadsheets/d/1693VriZ4ss-Rw-AyKGIBZNbF5JLZKCbCuXhj-mc65EU/copy">Launch Sales Enablement Planner</a>.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Review ten sales conversations, identify the recurring purchasing obstacles, and build three enablement assets that address them.</p>
+<p><strong>Best for:</strong> Product marketers, demand generation specialists, and content marketers moving into more commercial roles.</p>
+
+<h3 id="lifecycle-marketing">6. Lifecycle marketing and customer retention</h3>
+
+<p>Winning a customer is one stage of a longer commercial relationship. Understanding onboarding, activation, expansion, renewal, and churn puts you in a position to influence customer lifetime value. Learn behavioral segmentation, journey mapping, CRM strategy, cohort analysis, and triggered communications.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://academy.hubspot.com/courses/email-marketing">HubSpot Academy's Email Marketing Certification</a> (free).</li>
+<li><a href="https://academy.amplitude.com/">Amplitude Academy</a> (free): Courses on retention, engagement, and product-led growth, practiced in a demo account.</li>
+<li><em>Hooked</em> by Nir Eyal, read alongside responsible product design principles.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Map a SaaS product's first 30 days of customer experience and design an onboarding campaign around meaningful activation milestones.</p>
+<p><strong>Best for:</strong> CRM marketers, customer marketers, growth specialists, and product-led SaaS teams.</p>
+
+<h3 id="paid-acquisition">7. Paid acquisition and media economics</h3>
+
+<p>Operating ad platforms is a useful skill. Knowing why advertising becomes profitable or unprofitable is worth more, because the platforms keep changing and the economics don't. Study auction dynamics, audience segmentation, creative testing, customer acquisition cost, diminishing returns, attribution, and incrementality.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://skillshop.withgoogle.com/">Google Skillshop</a> (free): Google Ads and measurement training and certifications.</li>
+<li><a href="https://www.facebook.com/business/learn">Meta Blueprint</a> (free courses; certification exams are paid): Advertising on Facebook and Instagram.</li>
+<li><em>Scientific Advertising</em> by Claude Hopkins.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Plan a hypothetical $5,000 acquisition campaign, including creative concepts, channel selection, conversion assumptions, and the break-even customer acquisition cost.</p>
+<p><strong>Best for:</strong> Performance marketers, growth marketers, and generalists responsible for acquisition budgets.</p>
+
+<h3 id="brand-strategy">8. Brand strategy and marketing effectiveness</h3>
+
+<p>As companies gain access to the same production tools, a recognizable and memorable brand becomes one of the few things competitors can't copy overnight. Study category entry points, distinctive brand assets, mental availability, segmentation, advertising effectiveness, and the relationship between long-term brand building and short-term sales activation.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><em>How Brands Grow</em> by Byron Sharp.</li>
+<li><a href="https://ipa.co.uk/content/the-long-and-the-short-of-it"><em>The Long and the Short of It</em></a> by Les Binet and Peter Field (IPA publication, paid).</li>
+<li><a href="https://review.firstround.com/a-founders-framework-for-understanding-performance-vs-brand-marketing/">A Founder's Framework for Understanding Performance vs. Brand Marketing</a> by Sarah Emmott and Holly Chen in First Round Review (free).</li>
+<li><a href="https://minimba.com/">Mark Ritson's MiniMBA in Brand Management</a> (paid).</li>
+</ul>
+
+<p><strong>Practice project:</strong> Audit five competing brands: their positioning, recognizable assets, advertising, and the buying situations they're trying to own.</p>
+<p><strong>Best for:</strong> Brand marketers, marketing strategists, creative leads, and aspiring CMOs.</p>
+
+<h3 id="creative-direction">9. Creative direction and persuasive communication</h3>
+
+<p>AI can produce dozens of creative concepts in minutes. Someone still has to judge them, kill the weak ideas, and give direction that makes the final work better. That judgment is the skill. Develop your understanding of visual communication, copywriting, campaign concepts, creative briefs, and art direction.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://copyhackers.com/blog/">Copyhackers blog</a> (free): Conversion copywriting.</li>
+<li><em>Hey, Whipple, Squeeze This</em> by Luke Sullivan.</li>
+<li><em>The Advertising Concept Book</em> by Pete Barry.</li>
+<li><em>The Copywriter's Handbook</em> by Robert Bly.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Develop a complete campaign for a product: the audience insight, creative concept, messaging, visual direction, and channel adaptations.</p>
+<p><strong>Best for:</strong> Content marketers, brand marketers, creative strategists, and marketing generalists.</p>
+
+<h3 id="partnership-marketing">10. Partnership marketing and distribution strategy</h3>
+
+<p>A company doesn't have to build every audience from scratch. Complementary businesses, creators, professional communities, integration partners, and industry publications may already have relationships with the people it wants to reach.</p>
+
+<p>Learn to find overlapping audiences, develop offers that benefit both sides, structure co-marketing arrangements, and measure what partnerships actually generate.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://crossbeam.com/blog/partnerships-101-isv-vs-var-vs-si-vs-msp-vs-oem">Crossbeam's Partnerships 101</a> (free): The main partnership types, from technology integrations to channel and services partners.</li>
+<li><a href="https://kit.com/resources/blog/creator-partnerships">Kit's guide to strategic creator partnerships</a> (free).</li>
+<li><em>Traction</em> by Gabriel Weinberg and Justin Mares.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Identify 20 potential distribution partners for a company, write five tailored partnership proposals, and design one co-marketing pilot.</p>
+<p><strong>Best for:</strong> Startup marketers, partnership managers, demand generation specialists, and community marketers.</p>
+
+<h3 id="ai-evaluation">11. AI evaluation and governance</h3>
+
+<p>Most conversations about AI skills for marketers stop at prompting and tool proficiency. Marketing teams also need people who can establish whether generated output is accurate, useful, commercially appropriate, and safe to publish.</p>
+
+<p>Learn to write evaluation criteria, build test datasets, protect sensitive customer information, monitor failures, and decide where human approval is required.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI's evaluation best practices</a> (free): How to design evals for variable AI output. The principles apply to any tool, even though OpenAI has since retired its own Evals platform.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST's AI Risk Management Framework</a> (free): A voluntary framework for identifying and managing AI risks. NIST is revising version 1.0, so check for updates.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Take an AI-assisted marketing workflow you already use and test it against 30 representative inputs. Document factual errors, inconsistencies, privacy concerns, and the conditions under which its output needs a human.</p>
+<p><strong>Best for:</strong> Marketing operations professionals, AI-focused marketers, agency leaders, and anyone overseeing AI-assisted production.</p>
+
+<h3 id="strategy-and-leadership">12. Marketing strategy and leadership</h3>
+
+<p>Eventually, becoming a better marketer means getting better at deciding what the organization should prioritize. That requires diagnosing business problems, allocating limited resources, building coherent strategies, managing people, and defending decisions to stakeholders with competing interests. The marketer who can pick the three initiatives that deserve funding may contribute more than the one who can execute thirty.</p>
+
+<h4>Resources</h4>
+<ul>
+<li><em>Good Strategy/Bad Strategy</em> by Richard Rumelt.</li>
+<li><em>Playing to Win</em> by A.G. Lafley and Roger Martin.</li>
+<li><a href="https://www.mkt1.co/">MKT1</a> by Emily Kramer (free newsletter with paid tiers): B2B startup marketing strategy, planning, and team design.</li>
+<li><em>The Making of a Manager</em> by Julie Zhuo.</li>
+</ul>
+
+<p><strong>Practice project:</strong> Write a 90-day marketing strategy for a company with a limited budget and two marketers. Specify the business problem, priorities, resource allocation, success metrics, and the activities the team should stop doing.</p>
+<p><strong>Best for:</strong> Senior marketers, aspiring marketing leaders, fractional executives, and consultants.</p>
+
+<h2 id="how-to-decide">How to decide what deserves your time</h2>
+
+<p>You could spend all of 2027 working through these resources and finish with very little to show for it. Start from the professional outcome you want and work backward.</p>
+
+<figure class="wp-block-table"><table>
+<caption>Which marketing skills to prioritize for each career ambition</caption>
+<thead><tr><th scope="col">If you want to become...</th><th scope="col">Prioritize these capabilities</th></tr></thead>
+<tbody>
+<tr><td>A revenue-minded marketer</td><td>Analytics, commercial modeling, sales enablement</td></tr>
+<tr><td>A stronger product marketer</td><td>Customer intelligence, positioning, buyer enablement</td></tr>
+<tr><td>A technical growth marketer</td><td>GTM engineering, experimentation, AI evaluation</td></tr>
+<tr><td>A more versatile content strategist</td><td>AI search, distribution, creative direction</td></tr>
+<tr><td>A brand and creative leader</td><td>Brand strategy, creative direction, marketing effectiveness</td></tr>
+<tr><td>A marketing leader or CMO</td><td>Financial literacy, strategy, measurement, people management</td></tr>
+<tr><td>An independent consultant</td><td>Selling, positioning, GTM engineering, partnership development</td></tr>
+</tbody></table></figure>
+
+<p>My own rule is one primary capability per quarter, one project that forces me to apply it, and only the resources that project needs.</p>
+
+<h2 id="ai-learning-curriculum">How to build your personal learning curriculum with AI</h2>
+
+<p>Once you've picked a skill, the next problem is deciding what to learn, in what order, and how deeply. One of the more useful things AI can do for your marketing professional development is design a curriculum around your circumstances, instead of a standardized course that spends six weeks on things you already know.</p>
+
+<p>The quality of that curriculum depends on how clearly you describe your needs. I'd approach it in five stages.</p>
+
+<h3 id="curriculum-stages">The five stages of a personal marketing learning roadmap</h3>
+
+<figure class="wp-block-table"><table>
+<caption>A five-stage marketing learning roadmap, with an example for each stage</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Action</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><td>1. Diagnose</td><td>Identify a professional limitation.</td><td>I struggle to connect marketing activity to revenue.</td></tr>
+<tr><td>2. Prioritize</td><td>Choose the capability that addresses it.</td><td>Commercial modeling and marketing measurement.</td></tr>
+<tr><td>3. Learn</td><td>Curate resources around specific objectives.</td><td>Study unit economics, pipeline forecasting, and attribution.</td></tr>
+<tr><td>4. Build</td><td>Apply what you learn to a real project.</td><td>Build a revenue forecast for a SaaS company.</td></tr>
+<tr><td>5. Evaluate</td><td>Get feedback and find the remaining gaps.</td><td>Ask a finance or revenue leader to challenge the model's assumptions.</td></tr>
+</tbody></table></figure>
+
+<p>The advantage is that your learning has a destination. Working backward from a meaningful project tells you which concepts you need, which resources deserve your attention, and where you'll need outside help.</p>
+
+<h3 id="ai-prompt">The AI prompt to build your curriculum</h3>
+
+<p>Paste this into ChatGPT, Claude, Gemini, or your assistant of choice, then answer its questions honestly.</p>
+
+<div style="position:relative;margin:1.5em 0">
+<button type="button" onclick="var b=this;navigator.clipboard.writeText(b.nextElementSibling.innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},2000)})" style="position:absolute;top:12px;right:12px;font:600 13px/1 'Space Grotesk',sans-serif;background:#111;color:#FFFDF6;border:0;padding:8px 12px;cursor:pointer">Copy prompt</button>
+<pre style="white-space:pre-wrap;word-wrap:break-word;background:#FFFDF6;border:1px solid #D9D3C7;border-left:4px solid #FF5A2A;padding:56px 24px 24px;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2D2B27;overflow-x:auto"><code>Act as my personal learning architect. Help me design a practical 12-week marketing curriculum.
+
+Begin by interviewing me about my professional experience, career ambitions, existing competencies, skill gaps, budget, available tools, and weekly learning capacity.
+
+Based on my responses:
+
+1. Identify and prioritize the three skills that would contribute most to my career goals.
+2. Assess my starting competence and recommend one primary learning focus.
+3. Develop measurable learning objectives and a week-by-week curriculum.
+4. Curate credible courses, books, communities, and practitioner resources. Verify their availability, links, and costs where possible.
+5. Assign weekly practical exercises using real or realistic business problems.
+6. Design a portfolio-worthy capstone project.
+7. Establish an assessment rubric, feedback checkpoints, and criteria for demonstrating competence.
+8. Adapt subsequent lessons based on my performance and challenges.
+
+Prioritize accessible resources, sustainable learning schedules, and practical application. Challenge my assumptions where necessary.
+
+Ask your diagnostic questions before developing the curriculum.</code></pre>
+</div>
+
+<p>Keep the conversation going for the whole 12 weeks. Submit your work, ask for criticism, and return to the areas where your understanding is still shallow. AI tools can recommend resources that don't exist or have moved, so check every link before you rely on it. And bring in experienced practitioners for feedback, especially on complex commercial decisions. By week 12, you should have work that shows what you can now do.</p>
+
+<h2 id="how-i-will-measure">How I'll measure whether I'm becoming a better marketer</h2>
+
+<p>The trap I most want to avoid in 2027 is confusing consumption with growth. Reading 20 books on selling would mean little if I still fumble a sales conversation or can't defend my pricing. An automated workflow proves little about my commercial judgment if it keeps finding the wrong prospects.</p>
+
+<p>So I'll judge my progress by evidence of applied competence.</p>
+
+<figure class="wp-block-table"><table>
+<caption>How I'll measure progress on my five 2027 learning priorities</caption>
+<thead><tr><th scope="col">Skill</th><th scope="col">Evidence of competence</th></tr></thead>
+<tbody>
+<tr><td>GTM engineering</td><td>A reliable acquisition system that produces qualified sales conversations</td></tr>
+<tr><td>Revenue strategy and selling</td><td>A financial model that informs pricing, acquisition, and resource allocation decisions</td></tr>
+<tr><td>Customer intelligence</td><td>Methodologically sound research that shapes commercial recommendations</td></tr>
+<tr><td>Video production</td><td>Published videos with improving production quality and audience retention</td></tr>
+<tr><td>Experience design</td><td>A well-run gathering with documented participant outcomes</td></tr>
+</tbody></table></figure>
+
+<p>I'd encourage you to give each quarter a substantial learning project, get feedback from practitioners who know the territory, and write down how your decisions change. Being able to explain why something worked, diagnose why it failed, and improve it is a better measure of progress than any certificate.</p>
+
+<h2 id="build-backward">Build your curriculum backward</h2>
+
+<p>My ambitions have shifted a lot over the past few years. I want to become a more commercially astute, technically capable, and creatively versatile marketer, while leaving room for interests that sit outside a conventional marketing job description.</p>
+
+<p>As you plan your own development, ask what you want to be able to do by December 2027 that you struggle with today. Then build your curriculum backward from there.</p>
+
+<p>If you're investing in a skill I haven't mentioned, I'd love to hear what it is and why. And if your 2027 plans include a product launch or a GTM reset that needs a second pair of hands, take a look at my <a href="https://www.thejeremiahajayi.com/services/">consulting services</a>.</p>
